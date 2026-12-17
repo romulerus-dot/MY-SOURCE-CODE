@@ -1,0 +1,110 @@
+LifeLegend — third-party notices / mentions des tiers
+=====================================================
+
+LifeLegend itself is released under the MIT licence (see LICENSE).
+LifeLegend est publié sous licence MIT (voir LICENSE). Ce fichier liste ce que LifeLegend reprend d'autres
+auteurs, avec leur licence ; les textes complets sont dans les fichiers indiqués.
+
+
+FONTS / POLICES  (lifelegend/fonts)
+-----------------------------------
+Manrope — © 2018 The Manrope Project Authors
+  SIL Open Font License 1.1 — lifelegend/fonts/OFL-manrope.txt — https://github.com/googlefonts/manrope
+The font files are used unmodified (woff2 files as distributed).
+
+
+ICONS / ICÔNES
+--------------
+Twemoji Country Flags (country-flag-emoji-polyfill 0.1.8) — font © 2022 TalkJS, a subset of Twemoji made by TalkJS; artwork © Twitter, Inc. and other contributors — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); code MIT — lifelegend/fonts/LICENSE-TwemojiCountryFlags.txt
+Heroicons v2 (outline, 24 px) — © Tailwind Labs, Inc. — MIT — lifelegend/fonts/LICENSE-Heroicons.txt
+SVG paths are embedded in lifelegend/app.js and lifelegend/index.html.
+
+
+LAYOUTS / MISES EN PAGE
+-----------------------
+Kop: based on "Twitter UI practice" — © 2023 Roy Quilor — MIT — lifelegend/fonts/LICENSE-TwitterUIPractice.txt
+Mails: based on "SmartMail" — © 2021 Mienard Lumaad / ThemePixels — MIT — lifelegend/fonts/LICENSE-SmartMail.txt
+La Transversale: based on the free template "The Gazette" by uiCookies — credit kept in the page footer.
+Scoreline: layout inspired by the "Soccer scores" kit by Arotec.io (no code or images reused).
+All of these were rewritten in plain HTML/CSS for LifeLegend; none of their images are included.
+
+
+UI ELEMENTS / ÉLÉMENTS D'INTERFACE  (Uiverse.io)
+------------------------------------------------
+From https://uiverse.io — © 2023 Uiverse.io and the element authors — MIT — lifelegend/fonts/LICENSE-Uiverse.txt
+  Toggle switch / interrupteur des réglages: Galahhad (uiverse.io/Galahhad/modern-quail-75)
+  Gold sliding tab cursor / curseur doré des onglets des réglages: Smit-Prajapati (uiverse.io/Smit-Prajapati/quick-panther-98)
+  3D push button / bouton en relief: cssbuttons-io (uiverse.io/cssbuttons-io/evil-monkey-41)
+Adapted to LifeLegend's colours and sizes (CSS in lifelegend/style.css, markup in lifelegend/app.js and index.html).
+Adaptés aux couleurs et aux tailles de LifeLegend.
+
+
+VIDEO / VIDÉO  (lifelegend/media)
+---------------------------------
+Opening animation (intro.mp4): made by the LifeLegend author with Profounder (https://profounder.com), from a template.
+Animation d'ouverture (intro.mp4) : réalisée par l'auteur de LifeLegend avec Profounder (https://profounder.com), à partir
+d'un modèle. LifeLegend is not affiliated with, sponsored or endorsed by Profounder / LifeLegend n'est ni lié à
+Profounder, ni soutenu par lui.
+
+
+PHOTOS  (lifelegend/media/shop, LifeStyle shop / boutique de LifeStyle)
+-----------------------------------------------------------------------
+Images from https://pngimg.com — Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0),
+https://creativecommons.org/licenses/by-nc/4.0/ — changes made: transparent borders trimmed, resized, converted to WebP.
+The source address of each image is in src/data/shopImages.json. These images are NOT covered by the MIT licence of
+LifeLegend: they may only be reused with this credit and for non-commercial purposes.
+Images venant de https://pngimg.com — licence Creative Commons Attribution - Pas d'utilisation commerciale 4.0
+(CC BY-NC 4.0). Modifications : bords transparents coupés, taille réduite, format WebP. L'adresse d'origine de chaque
+image est dans src/data/shopImages.json. Ces images ne sont PAS sous la licence MIT de LifeLegend : elles ne se
+réutilisent qu'avec ce crédit et sans but commercial.
+Ten images (nine watches and the Audi RS 3: the ids whose source is www.pngegg.com in src/data/shopImages.json) come
+from https://www.pngegg.com, which offers them for non-commercial use ("Non-commercial use, DMCA"). PNGEGG says its
+images are uploaded by its users and that it does not check who holds their rights: those rights stay with their
+owners. Same changes as above; not covered by the MIT licence either. An owner who wants an image removed can ask:
+it will be removed.
+Dix images (neuf montres et l'Audi RS 3 : les articles dont la source est www.pngegg.com dans src/data/shopImages.json)
+viennent de https://www.pngegg.com, qui les propose pour un usage non commercial (« Non-commercial use, DMCA »). PNGEGG
+indique que ses images sont déposées par ses utilisateurs et qu'il ne vérifie pas à qui en appartiennent les droits :
+ces droits restent à leurs propriétaires. Mêmes modifications ; pas sous la licence MIT non plus. Un propriétaire qui
+veut le retrait d'une image peut le demander : elle sera retirée.
+The brands and models shown or named belong to their owners, who have no link with LifeLegend / Les marques et modèles
+montrés ou cités appartiennent à leurs propriétaires, qui n'ont pas de lien avec LifeLegend.
+
+
+DATA / DONNÉES  (src/data)
+--------------------------
+clubAccounts.json, competitionAccounts.json: X/Twitter usernames of clubs, national teams and competitions,
+from Wikidata (property P2002) — CC0 1.0 (public domain).
+
+
+SOFTWARE / LOGICIELS
+--------------------
+Save decryption (src/save/pesCrypt.js) follows pesXdecrypter (https://github.com/the4chancup/pesXdecrypter),
+  released into the public domain.
+Electron — © Electron contributors, © GitHub Inc. — MIT. The portable build ships Electron's own licence
+  (LICENSE.electron.txt) and LICENSES.chromium.html (Chromium and its components) next to LifeLegend.exe.
+@anthropic-ai/sdk — © Anthropic — MIT
+  and its dependencies: json-schema-to-ts (MIT), @babel/runtime (MIT), ts-algebra (MIT),
+  standardwebhooks (MIT), @stablelib/base64 (MIT), fast-sha256 (Unlicense).
+  Their licence files are kept in resources/app/node_modules.
+
+
+GAME CONTENT / CONTENU DU JEU
+-----------------------------
+LifeLegend contains NO game file, no player database and no club crest. Player names, crests and competition
+logos are read at runtime from the user's own copy of eFootball PES 2021 (and patches such as Football Life)
+and stay on the user's computer.
+LifeLegend ne contient aucun fichier du jeu : noms des joueurs, écussons et logos sont lus sur l'ordinateur du joueur,
+dans son propre jeu, et y restent.
+
+eFootball PES 2021 is a trademark of Konami Digital Entertainment. LifeLegend is an unofficial fan-made mod,
+not affiliated with or endorsed by Konami, Football Life, any club, league, federation or player.
+
+
+REAL PEOPLE / VRAIES PERSONNES
+------------------------------
+LifeLegend is fiction. Real players, coaches and clubs appear because they are in the user's game, but every
+quote, post, reaction or email attributed to them is written by an AI and is NOT their words. Do not present
+these texts as real or attribute them to the people concerned outside LifeLegend.
+LifeLegend est une fiction : tout ce que les vraies personnes y disent ou font est écrit par l'IA, ce ne sont pas
+leurs propos. Ne présentez jamais ces textes comme vrais et ne les leur attribuez pas hors de LifeLegend.

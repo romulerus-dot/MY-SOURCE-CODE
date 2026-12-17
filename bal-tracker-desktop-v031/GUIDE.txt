@@ -1,0 +1,102 @@
+================================================================================
+  BAL-TRACKER DESKTOP (Rust + egui)
+  Native Standalone Become a Legend Companion for SP Football Life 27
+  Build, Compile & Run Guide (Windows 10 / 11)
+================================================================================
+
+This app runs in its own native Windows desktop window (NO browser required,
+NO console window in release mode, 100% offline, 100% read-only on BL00000000).
+
+--------------------------------------------------------------------------------
+STEP 1: INSTALL RUST & WINDOWS BUILD TOOLS (ONE-TIME SETUP)
+--------------------------------------------------------------------------------
+1. Install Microsoft C++ Build Tools (required by Rust on Windows):
+   - Go to: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+   - Download and run "Build Tools for Visual Studio".
+   - Check: "Desktop development with C++"
+   - Click Install.
+
+2. Install Rust:
+   - Go to: https://rustup.rs
+   - Download and run "rustup-init.exe".
+   - Press Enter for standard installation, then close all terminal windows.
+
+3. Verify installation in a NEW PowerShell / Command Prompt:
+     cargo --version
+
+--------------------------------------------------------------------------------
+STEP 2: COMPILE THE STANDALONE WINDOWS APP
+--------------------------------------------------------------------------------
+1. Extract this folder (e.g., to C:\bal-tracker-desktop).
+
+2. Open PowerShell or Command Prompt in that folder:
+     cd C:\bal-tracker-desktop
+
+3. Compile the optimized release executable:
+     cargo build --release
+
+   (First compile takes ~2-4 minutes to download crates and build bundled SQLite
+   and egui. Subsequent builds take only a few seconds.)
+
+4. Your standalone desktop app is built at:
+     C:\bal-tracker-desktop\target\release\bal-tracker.exe
+
+   You can copy bal-tracker.exe anywhere you want (e.g., your Desktop or a
+   dedicated folder) along with your FL_key.bin.
+
+--------------------------------------------------------------------------------
+STEP 3: RUN IT (NO COMMAND LINE NEEDED!)
+--------------------------------------------------------------------------------
+1. Double-click bal-tracker.exe.
+   - It automatically checks for:
+       Documents\SPGAME\Football Life\2027\save\BL00000000
+       and FL_key.bin in the same folder as bal-tracker.exe.
+2. Or click "Select Save..." and "Select FL_key.bin..." inside the window using
+   the native Windows file picker.
+3. Your chosen paths are saved automatically in bal-tracker-config.json next to
+   the .exe, and your permanent multi-season history is stored in career.db.
+4. Leave the window open while playing Football Life 27 — every time you save
+   in-game, BAL-Tracker auto-syncs and updates the window instantly.
+
+--------------------------------------------------------------------------------
+OPTIONAL COMMAND-LINE FLAGS (if launching via shortcut or script)
+--------------------------------------------------------------------------------
+  --save <PATH>   Pre-select a specific BL00000000 save file
+  --key <PATH>    Pre-select a specific 64-byte FL_key.bin
+  --db <PATH>     Custom SQLite career database path (default: career.db)
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+* "Save locked: unable to decrypt":
+  Click "Select FL_key.bin..." and point to SmokePatch's 64-byte FL_key.bin
+  for FL27. (Vanilla PES 2021 and FL26 saves do not need a key file.)
+
+* "linker `link.exe` not found" when compiling:
+  Install "Desktop development with C++" via Visual Studio Build Tools (Step 1).
+
+* Backing up your multi-season history:
+  Copy "career.db" — it stores every logged match, transfer, and attribute
+  snapshot across all seasons.
+================================================================================
+
+--------------------------------------------------------------------------------
+BAL-TRACKER v0.3.1 — ACHIEVEMENTS, TROPHIES & RELIABILITY FIXES
+--------------------------------------------------------------------------------
+* Achievements & Trophies tab: SQLite-backed Trophy Cabinet & Awards (with
+  quick presets and manual add/delete), Archived League Finishes, Streaks &
+  Match Milestones, 5 Personal Single-Match Records, and 12 Career Milestone
+  Badges.
+* Completed double round-robin league titles and World Player of the Year
+  podium finishes auto-log on sync; mistaken AUTO entries can be dismissed
+  permanently without reappearing on subsequent syncs.
+* Chronological date sorting across matches, transfers, snapshots, and streaks,
+  plus reverse-transfer protection when opening older backup saves.
+* National team matches are excluded from the Club Centurion (100) badge.
+* Background Auto-Watch and SQLite errors now surface in the UI banner instead
+  of failing silently, and trophy form defaults refresh automatically.
+
+Existing career.db files upgrade additively on first launch (adding trophies,
+dismissed_trophies, and season_finishes while keeping all existing matches,
+snapshots, and transfers intact). crypt.rs, parser.rs, and Cargo dependencies
+are unchanged.

@@ -1,0 +1,37 @@
+/* Sources OBS de LifeLegend (src/stream.js) : fond transparent, police condensée de Windows (Bahnschrift), texte blanc
+   (thème sombre, pour les bandeaux noirs) ou noir (thème clair, pour la zone blanche). */
+html, body { height: 100%; margin: 0; background: transparent; overflow: hidden; }
+body { --ink: #fff; --ink-2: rgba(255, 255, 255, .72); --accent: #fff; font-family: Bahnschrift, "Arial Narrow", "Segoe UI", sans-serif; font-stretch: condensed; color: var(--ink); }
+body[data-theme="clair"] { --ink: #0d0d0f; --ink-2: rgba(13, 13, 15, .62); --accent: #0d0d0f; }
+#src { box-sizing: border-box; width: 100vw; height: 100vh; padding: 2vh 2vw; display: flex; align-items: center; transition: opacity .35s ease; }
+body.idle #src { opacity: 0; }
+body[data-align="gauche"] #src { justify-content: flex-start; text-align: left; }
+body[data-align="centre"] #src { justify-content: center; text-align: center; }
+body[data-align="droite"] #src { justify-content: flex-end; text-align: right; }
+
+/* /titre et /score : une ligne en capitales, qui rétrécit pour tenir. */
+.line { width: 100%; overflow: hidden; white-space: nowrap; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.1; }
+.line .num { margin: 0 .45em; font-variant-numeric: tabular-nums; }
+.line .vs { margin: 0 .4em; color: var(--ink-2); }
+.line .status { margin-left: .7em; padding-left: .7em; border-left: .08em solid var(--ink-2); color: var(--ink-2); font-size: .7em; vertical-align: .12em; }
+
+/* /nom : le nom en capitales, la ligne du dessous plus petite. */
+.who { width: 100%; min-width: 0; }
+.who .name { overflow: hidden; white-space: nowrap; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; }
+.who .sub { margin-top: .2em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-2); font-size: 26px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+
+/* /question : la carte de la zone blanche. */
+.card { box-sizing: border-box; width: 100%; max-height: 100%; overflow: hidden; line-height: 1.25; }
+.card .step { margin-bottom: .5em; color: var(--ink-2); font-size: .5em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.card .asker { color: var(--ink-2); font-size: .55em; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.card .q { margin: .25em 0 .6em; font-size: 1.15em; font-weight: 700; }
+.card .a { font-size: .9em; font-weight: 400; }
+.card .a .by { margin-right: .35em; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.card .caret { display: inline-block; width: .08em; height: 1em; margin-left: .08em; vertical-align: -.12em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* La page d'aide (/) : elle, sur fond normal. */
+body.help { height: auto; overflow: auto; padding: 28px 36px; background: #f4f4f6; color: #121318; font: 15px/1.5 "Segoe UI", sans-serif; }
+body.help table { border-collapse: collapse; margin: 16px 0; }
+body.help th, body.help td { padding: 8px 14px; border-bottom: 1px solid #d9dbe0; text-align: left; vertical-align: top; }
+body.help code { padding: 1px 5px; border-radius: 4px; background: #e7e8ec; }
